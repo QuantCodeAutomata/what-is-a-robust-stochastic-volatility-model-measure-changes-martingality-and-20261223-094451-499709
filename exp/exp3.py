@@ -213,6 +213,40 @@ def run_table5() -> pd.DataFrame:
     return table5(rows)
 
 
+def width_gaps(asset: str, date: str) -> dict[str, object]:
+    """Largest 3/2 gap of one surface at every half-width of the sensitivity."""
+    with threadpool_limits(1):
+        fit = pipeline.load_fits([(asset, date)])[(asset, date, "three_halves")]
+        quotes = panel.load_surface(asset, date)
+        ttm, k = quotes["ttm"].to_numpy(float), quotes["k"].to_numpy(float)
+        is_call = quotes["is_call"].to_numpy(bool)
+        p = SVParams(**fit["params"])
+        reference = black.implied_vol(references.reference_prices(p, ttm, k, is_call), k, ttm, is_call)
+        row: dict[str, object] = {"at_shape_floor": "shape" in fit["binding"].values()}
+        for width in config.SENSITIVITY_WIDTHS_THREE_HALVES:
+            prices = spectral.fourier_prices(
+                lambda t, phi: spectral.transform(p, t, phi, degree_of(p), width), ttm, k, is_call)
+            gap = GAP_UNITS * np.abs(black.implied_vol(prices, k, ttm, is_call) - reference)
+            if not np.isfinite(gap).all():
+                raise FloatingPointError(f"undefined implied volatility for {asset} {date} width {width}")
+            row[f"{width:g}"] = float(gap.max())
+    return row
+
+
+def run_width_sensitivity() -> pd.DataFrame:
+    """Largest 3/2 gap over all calibrations against the half-width of the point set."""
+    with ProcessPoolExecutor(config.WORKERS) as pool:
+        fits = pd.DataFrame(list(pool.map(width_gaps, *zip(*calibrated_surfaces()))))
+    floor = fits[fits["at_shape_floor"]]
+    return pd.DataFrame([{
+        "half_width": width, "fits": len(fits),
+        "largest_gap_1e-4_vol_points": fits[f"{width:g}"].max(),
+        "fits_at_shape_floor": len(floor),
+        "median_at_shape_floor": floor[f"{width:g}"].median(),
+        "paper_largest_gap_1e-4_vol_points": config.TABLE5_GAPS["three_halves"],
+    } for width in config.SENSITIVITY_WIDTHS_THREE_HALVES])
+
+
 def plot_gaps(table: pd.DataFrame, path: Path) -> None:
     """Largest gap of each specification and parameter set against Table 5 and the tolerance."""
     positions = np.arange(len(table))
@@ -240,6 +274,9 @@ def main() -> None:
     calibrated = run_table5()
     calibrated.to_csv(RESULTS / "exp3_table5.csv", index=False, float_format="%.6g")
     print(calibrated.to_string(index=False), flush=True)
+    sensitivity = run_width_sensitivity()
+    sensitivity.to_csv(RESULTS / "exp3_three_halves_width.csv", index=False, float_format="%.6g")
+    print(sensitivity.to_string(index=False), flush=True)
     validation = run_validation()
     validation.to_csv(RESULTS / "exp3_validation.csv", index=False, float_format="%.6g")
     plot_gaps(validation, RESULTS / "exp3_gaps.png")

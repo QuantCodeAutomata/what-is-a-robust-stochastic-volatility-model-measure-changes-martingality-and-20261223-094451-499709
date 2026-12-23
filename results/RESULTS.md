@@ -61,7 +61,7 @@ Largest implied-volatility gap in units of 1e-4 volatility points. The paper sta
 | garch | finite difference | 0.0116 | <= 0.01 | reproduced |
 | three_halves | closed form | 94.8 | 10.87 | not reproduced |
 
-3/2 model: 28 of 34 fits are at the shape floor (paper: 32 of 38); the median of their largest gaps is 38.7e-4 (paper: 5.47e-4, not reproduced) and the largest gap away from the floor is 1.25e-4. The largest gap, 94.8e-4, exceeds the paper's 10.87e-4 and the 50e-4 tolerance; its cause was not identified.
+3/2 model: 28 of 34 fits are at the shape floor (paper: 32 of 38); the median of their largest gaps is 38.7e-4 (paper: 5.47e-4, not reproduced) and the largest gap away from the floor is 1.25e-4. The largest gap, 94.8e-4, exceeds the paper's 10.87e-4 and the 50e-4 tolerance. It comes from the half-width of the point set: Appendix C.3 gives the range 6-9, and the run takes |log(a/(c V_0))| + 2 clipped to that range. With one half-width for all fits (`exp3_three_halves_width.csv`) the largest gap is 197.7e-4, 68.0e-4, 23.5e-4 and 8.2e-4 at 6, 7, 8 and 9, so the upper end of the range meets the paper's bound. Table 5 above and the calibrations use the rule as run.
 
 On the fixed parameter grid (`exp3_validation.csv`, not reported in the paper) 12 of 14 sets are within the 50e-4 tolerance. The exceptions are one exponential OU set and one 3/2 set at the shape floor.
 
@@ -384,6 +384,7 @@ Choices the paper leaves open
 
 - Monte Carlo parameter sets, sample sizes, step counts and seeds of the martingale experiment (`src/config.py`).
 - The fixed parameter grid of the pricing validation. The Heston vol-of-vol, half-widths of the point sets and band rule follow the ranges of Appendix C, with the quadratic LogSV half-width rule taken from the authors' code.
+- The rule that selects the 3/2 half-width within 6-9: it covers the level a/c plus a margin of 2, a suggestion of the authors' package (which uses at least 8 for stand-alone pricing).
 - Newey-West weights under exponential decay, tie-breaking of expiries and strikes, and the minimum window of the trailing regression.
 - Starting points, bounds and optimiser settings of the historical filter follow the authors' code.
 - Calibration: the paper does not name the optimiser. A bounded least-squares search at collocation degree 40 with 16 quadrature points per panel is followed by polishing at the final degree (88, or 98 for 3/2) and 44 points.
@@ -393,7 +394,7 @@ Gaps to the published results
 
 - GLD historical correlations are about 0.01-0.02 above the published values, and two exceed the 0.04 bound. The cause was not identified.
 - The SPX inverse-Gamma shape of the index map is 2.07-2.21 against 2.4-2.5. The cause was not identified.
-- The 3/2 pricing gap at the shape floor is larger than published. The cause was not identified.
+- The 3/2 pricing gap at the shape floor is larger than published because of the half-width of the point set within the range of Appendix C.3 (at most 8.2e-4 at half-width 9, `exp3_three_halves_width.csv`).
 - TLT has fewer month-ends with both signs positive than published (18 against 26), and BTC has fewer month-ends with a level beta and four eligible skews (20 against 26). The cause was not identified.
 - The largest cost of the Feller condition (0.59 against 1.22 points), the largest quadratic LogSV gap outside BTC (0.127 against 0.061) and the BTC value of eps in Table 8 differ materially. The cause was not identified.
 - The median fitted BTC correlations are -0.15 to -0.33, against within 0.1 of zero in the paper. This replication has 6 BTC surfaces against 10, and the four missing ones are dated October 2023 to April 2024; whether they account for the difference was not tested.

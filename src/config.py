@@ -206,6 +206,9 @@ REFINED_FD_MESHES = ((1800, 144), (3600, 288))
 REFINED_QUAD_ORDER_CLOSED = 96
 REFINED_DEGREE = 130
 REFINED_WIDTH_THREE_HALVES = 9.0
+# Half-widths of the 3/2 sensitivity of the Table 5 gaps, spanning the range 6-9 of Appendix C.3;
+# unit: log variance.
+SENSITIVITY_WIDTHS_THREE_HALVES = (6.0, 7.0, 8.0, 9.0)
 
 # ---------------------------------------------------------------------------
 # Experiment 4: historical filter (Appendix D)
