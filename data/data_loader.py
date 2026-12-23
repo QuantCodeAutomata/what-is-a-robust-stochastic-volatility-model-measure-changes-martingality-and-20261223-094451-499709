@@ -76,7 +76,10 @@ def _get(url: str, params: dict | None, headers: dict | None = None, timeout: in
             continue
         if response.status_code not in RETRY_STATUSES or attempt == 5:
             return response
-        time.sleep(float(response.headers.get("Retry-After") or 2**attempt))
+        wait = float(response.headers.get("Retry-After") or 2**attempt)
+        if wait > config.MAX_RETRY_WAIT:
+            return response
+        time.sleep(wait)
     return response
 
 
@@ -405,7 +408,10 @@ def btc_option_snapshot(date: str) -> pd.DataFrame:
             response = requests.get(url, stream=True, timeout=120)
             if response.status_code != 429 or attempt == 4:
                 break
-            time.sleep(float(response.headers.get("Retry-After") or 30 * 2**attempt))
+            wait = float(response.headers.get("Retry-After") or 30 * 2**attempt)
+            if wait > config.MAX_RETRY_WAIT:
+                raise DataError(f"Tardis {date}: download quota exhausted, retry after {wait:.0f} s")
+            time.sleep(wait)
         if response.status_code != 200:
             raise DataError(f"Tardis {date}: HTTP {response.status_code}")
         decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)

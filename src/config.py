@@ -368,6 +368,8 @@ SEARCH_MAX_NFEV = 40
 POLISH_MAX_NFEV = 6
 # Worker processes; unit: processes; hardware choice.
 WORKERS = 4
+# Longest Retry-After the data loader waits for before it fails; unit: seconds; network choice.
+MAX_RETRY_WAIT = 600.0
 
 # ---------------------------------------------------------------------------
 # Experiment 7: conditional Monte Carlo (Section 7.5, Appendix E)
