@@ -1,0 +1,25 @@
+kernel,equation,phi0,phi1,coefficient,derived,paper,match
+affine,(15),c0 + h0*sigma,c1 + h1*sigma,A_N,A,A,True
+affine,(15),c0 + h0*sigma,c1 + h1*sigma,B_N,B + beta*c0 + c1*epsilon,B + beta*c0 + c1*epsilon,True
+affine,(15),c0 + h0*sigma,c1 + h1*sigma,C_N,C - beta*h0 - epsilon*h1,C - beta*h0 - epsilon*h1,True
+inverse,Appendix B.3,k0/sigma,k1/sigma,A_N,A + beta*k0 + epsilon*k1,A + beta*k0 + epsilon*k1,True
+inverse,Appendix B.3,k0/sigma,k1/sigma,B_N,B,B,True
+inverse,Appendix B.3,k0/sigma,k1/sigma,C_N,C,C,True
+proportional risk prices,"(34), Table 2",-l0*sigma,-l1*sigma,A_Q,A_P,A_P,True
+proportional risk prices,"(34), Table 2",-l0*sigma,-l1*sigma,B_Q,B_P,B_P,True
+proportional risk prices,"(34), Table 2",-l0*sigma,-l1*sigma,C_Q,C_P + beta*l0 + epsilon*l1,C_P + beta*l0 + epsilon*l1,True
+constant risk prices,Table 2,-lambda0,-lambda1,A_Q,A_P,A_P,True
+constant risk prices,Table 2,-lambda0,-lambda1,B_Q,B_P - beta*lambda0 - epsilon*lambda1,B_P - beta*lambda0 - epsilon*lambda1,True
+constant risk prices,Table 2,-lambda0,-lambda1,C_Q,C_P,C_P,True
+inverse risk prices,Table 2,k0/sigma,k1/sigma,A_Q,A_P + beta*k0 + epsilon*k1,A_P + beta*k0 + epsilon*k1,True
+inverse risk prices,Table 2,k0/sigma,k1/sigma,B_Q,B_P,B_P,True
+inverse risk prices,Table 2,k0/sigma,k1/sigma,C_Q,C_P,C_P,True
+stock numeraire,"(35), Table 2",sigma,0,A_S,A_Q,A_Q,True
+stock numeraire,"(35), Table 2",sigma,0,B_S,B_Q,B_Q,True
+stock numeraire,"(35), Table 2",sigma,0,C_S,C_Q - beta,C_Q - beta,True
+inverse asset to money market,Table 2,-sigma,0,A_Q,A_S,A_S,True
+inverse asset to money market,Table 2,-sigma,0,B_Q,B_S,B_S,True
+inverse asset to money market,Table 2,-sigma,0,C_Q,C_S + beta,C_S + beta,True
+deterministic numeraire,Table 2,c0,c1,A_N,A_Q,A_Q,True
+deterministic numeraire,Table 2,c0,c1,B_N,B_Q + beta*c0 + c1*epsilon,B_Q + beta*c0 + c1*epsilon,True
+deterministic numeraire,Table 2,c0,c1,C_N,C_Q,C_Q,True

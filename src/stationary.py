@@ -105,6 +105,9 @@ def sigma_quantile(p: SVParams, prob: float) -> float:
     law, kind = state_law(p)
     if kind == "log_sigma":
         return float(np.exp(law.ppf(prob)))
+    if kind == "signed":
+        sd = law.std()
+        return float(stats.foldnorm(abs(p.theta) / sd, scale=sd).ppf(prob))
     value = float(law.ppf(prob))
     if p.model in VARIANCE_STATE:
         return float(np.sqrt(value))

@@ -1,0 +1,8 @@
+specification,drift_exponents,r,gamma,2gamma-r,closed_proportional,closed_deterministic,closed_inverse,paper_proportional,paper_deterministic,paper_inverse,match
+signed_gaussian,"{0,1}",1,0,-1,yes,yes,no,yes,yes,no,True
+exp_ou,not polynomial,2,1,0,no,yes (through the OU mean),no,no,yes (through the OU mean),no,True
+heston,"{0,1}",1,1/2,0,yes,no,yes,yes,no,yes,True
+linear_logsv,"{0,1}",2,1,0,no,yes,yes,no,yes,yes,True
+garch,"{0,1}",3/2,1,1/2,no,yes,no,no,yes,no,True
+three_halves,"{1,2}",2,3/2,1,yes,no,yes,yes,no,yes,True
+quad_logsv,"{0,1,2}",2,1,0,yes,yes,yes,yes,yes,yes,True
