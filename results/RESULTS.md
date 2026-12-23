@@ -53,13 +53,15 @@ Largest implied-volatility gap in units of 1e-4 volatility points. The paper sta
 
 | specification | reference | largest gap | paper | verdict |
 |---|---|---|---|---|
-| heston | closed form | 1.01e-06 | <= 0.01 | reproduced |
+| heston | closed form | 1.01e-06 | < 0.01 | reproduced |
 | signed_gaussian | closed form | 0.0332 | 0.24 | reproduced |
 | exp_ou | finite difference | 0.166 | 0.29 | reproduced |
-| linear_logsv | finite difference | 0.0107 | <= 0.01 | reproduced |
+| linear_logsv | finite difference | 0.0107 | 0.01 | reproduced |
 | quad_logsv | finite difference | 0.00229 | 0.1 | reproduced |
-| garch | finite difference | 0.0116 | <= 0.01 | reproduced |
+| garch | finite difference | 0.0116 | < 0.01 | partially reproduced |
 | three_halves | closed form | 94.8 | 10.87 | not reproduced |
+
+The GARCH gap is 16% above its Table 5 entry and stays within the bound of 0.29e-4 that the paper states for the six specifications.
 
 3/2 model: 28 of 34 fits are at the shape floor (paper: 32 of 38); the median of their largest gaps is 38.7e-4 (paper: 5.47e-4, not reproduced) and the largest gap away from the floor is 1.25e-4. The largest gap, 94.8e-4, exceeds the paper's 10.87e-4 and the 50e-4 tolerance. It comes from the half-width of the point set: Appendix C.3 gives the range 6-9, and the run takes |log(a/(c V_0))| + 2 clipped to that range. With one half-width for all fits (`exp3_three_halves_width.csv`) the largest gap is 197.7e-4, 68.0e-4, 23.5e-4 and 8.2e-4 at 6, 7, 8 and 9, so the upper end of the range meets the paper's bound. Table 5 above and the calibrations use the rule as run.
 
