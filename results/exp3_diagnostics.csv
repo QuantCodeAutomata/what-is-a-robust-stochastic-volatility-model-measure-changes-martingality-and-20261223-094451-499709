@@ -1,0 +1,20 @@
+model,parameters,martingale,max_abs_E0_minus_1,max_abs_Em1_minus_1,max_abs_E_minus_1_on_strip,years,spectral_E_at_minus_1,closed_form_mean_of_S_over_S0
+heston,x0=0.01 theta=0.042 dep=-0.85 volvol=0.5 kappa=3.5,True,1.111492e-13,2.5113266e-13,2.5113245e-13,1,1,
+heston,x0=0.04 theta=0.04 dep=-0.7 volvol=1 kappa=2,True,1.2412295e-13,1.896261e-13,1.8962609e-13,1,1,
+signed_gaussian,x0=0.1 theta=0.06 dep=-0.74 volvol=0.5 kappa=2.7,True,2.0261755e-14,4.006527e-15,4.4408921e-16,1,1,
+signed_gaussian,x0=0.2 theta=0.18 dep=-0.5 volvol=0.3 kappa=4,True,4.9653985e-14,2.5989351e-14,3.1974423e-14,1,1,
+exp_ou,x0=0.1 theta=-1.897 dep=-0.7 volvol=1.2 kappa=3,True,3.9483304e-14,7.0112455e-14,3.9301895e-14,1,1,
+exp_ou,x0=0.25 theta=-1.609 dep=-0.8 volvol=2 kappa=5,True,6.9699832e-14,1.336372e-15,1.9984014e-15,1,1,
+linear_logsv,x0=0.1 theta=0.15 dep=-1 volvol=0.8 kappa=4,True,2.8652268e-14,6.71227e-14,2.8643754e-14,1,1,
+linear_logsv,x0=0.2 theta=0.18 dep=-0.5 volvol=1.5 kappa=2,True,1.69065e-13,3.364877e-14,-7.5495166e-15,1,1,
+quad_logsv,x0=0.095 theta=0.205 dep=-2.5 volvol=3.07 kappa=4.2 kappa2=15.09,True,4.3231221e-13,4.4744089e-15,3.5527137e-15,1,1,
+quad_logsv,x0=0.095 theta=0.178 dep=-1.21 volvol=0.8 kappa=4.2 kappa2=15.09,True,3.5564336e-13,8.8686238e-14,3.4883207e-13,1,1,
+garch,x0=0.01 theta=0.04 dep=-0.75 volvol=1.8 kappa=4,True,2.9773338e-14,2.6675857e-13,2.9753977e-14,1,1,
+garch,x0=0.04 theta=0.0324 dep=-0.6 volvol=3 kappa=6,True,2.0634273e-13,2.0862215e-14,2.0139446e-13,1,1,
+three_halves,x0=0.01 theta=100 dep=-0.7 volvol=10 kappa=4,True,3.3165941e-14,1.1506872e-13,1.1479706e-13,1,1,1
+three_halves,x0=0.01 theta=2 dep=-0.7 volvol=20 kappa=0.08,True,3.3528792e-14,2.643917e-14,3.3528735e-14,1,1,1
+exp_ou,x0=0.2 theta=-1.609 dep=0.7 volvol=1.2 kappa=3,False,8.0223376e-14,6.5728946e-14,5.8619776e-14,1,1,
+linear_logsv,x0=0.2 theta=0.18 dep=1 volvol=0.8 kappa=4,False,2.3140113e-13,2.6401104e-13,1.9206858e-13,1,1,
+quad_logsv,x0=0.2 theta=0.18 dep=2 volvol=1 kappa=4 kappa2=0.5,False,3.7892884e-13,1.4298007e-11,2.2959412e-13,1,1,
+garch,x0=0.04 theta=0.04 dep=0.7 volvol=1.8 kappa=4,False,5.8575877e-14,1.4433151e-13,5.7287508e-14,1,1,
+three_halves,x0=1 theta=0.05 dep=0.9 volvol=1 kappa=0.04,False,9.1859853e-15,2.5242047e-12,1.5543122e-15,1,1,0.92030418

@@ -1,0 +1,164 @@
+set,family,A,B,C,beta,eps,D,horizon,pairs,steps_per_year,perpetual_defect,expected,identity_ratio,identity_se,defect,direct_ratio,direct_se,is_defect,is_se,is_paths,is_steps,confirmed
+counter_C0,base,0,0,0,0.5,0.8660254038,-0.5,0.1,500000,500,0.6321205588,strict local martingale,1,0,0,1.000009884,0.0001875915524,1.668595278e-42,2.177552196e-44,100000,1000,True
+counter_C0,base,0,0,0,0.5,0.8660254038,-0.5,0.25,500000,500,0.6321205588,strict local martingale,1,0,0,0.9998953983,0.0006784369533,9.061839911e-11,8.006488658e-13,100000,1000,True
+counter_C0,base,0,0,0,0.5,0.8660254038,-0.5,0.5,500000,500,0.6321205588,strict local martingale,0.999505,2.223760192e-05,0.000495,0.9886138446,0.003644955944,0.0004725686284,3.046067437e-06,100000,1000,True
+counter_C0,base,0,0,0,0.5,0.8660254038,-0.5,1,500000,500,0.6321205588,strict local martingale,0.932491,0.0002416488912,0.067509,0.8807551486,0.01016925452,0.06769766306,0.0003309416874,100000,1000,True
+counter_C0,base,0,0,0,0.5,0.8660254038,-0.5,2,500000,500,0.6321205588,strict local martingale,0.685197,0.0003416948579,0.314803,0.7285696935,0.06505426192,,,,,True
+counter_C0,base,0,0,0,0.5,0.8660254038,-0.5,3,500000,500,0.6321205588,strict local martingale,0.554357,0.0002424701027,0.445643,0.5277642322,0.003126843624,,,,,True
+counter_C0,base,0,0,0,0.5,0.8660254038,-0.5,5,500000,500,0.6321205588,strict local martingale,0.449054,0.0002190687247,0.550946,0.4375959498,0.003150516582,,,,,True
+counter_C_half_rho,base,0,0,0.25,0.5,0.8660254038,-0.25,0.1,500000,500,0.3934693403,strict local martingale,1,0,0,1.000005896,0.0001822464155,4.685745665e-60,6.715265363e-62,100000,1000,True
+counter_C_half_rho,base,0,0,0.25,0.5,0.8660254038,-0.25,0.25,500000,500,0.3934693403,strict local martingale,1,0,0,0.9998692045,0.0005894090355,1.520934779e-16,1.546167906e-18,100000,1000,True
+counter_C_half_rho,base,0,0,0.25,0.5,0.8660254038,-0.25,0.5,500000,500,0.3934693403,strict local martingale,1,0,0,0.9937112303,0.001926084042,1.644808495e-06,1.263735426e-08,100000,1000,True
+counter_C_half_rho,base,0,0,0.25,0.5,0.8660254038,-0.25,1,500000,500,0.3934693403,strict local martingale,0.994355,7.470795883e-05,0.005645,0.9573781244,0.008284964266,0.005682576318,3.366789248e-05,100000,1000,True
+counter_C_half_rho,base,0,0,0.25,0.5,0.8660254038,-0.25,2,500000,500,0.3934693403,strict local martingale,0.904981,0.0002774201384,0.095019,0.827436691,0.009091437572,,,,,True
+counter_C_half_rho,base,0,0,0.25,0.5,0.8660254038,-0.25,3,500000,500,0.3934693403,strict local martingale,0.811272,0.0003427735681,0.188728,0.7344343013,0.005575868993,,,,,True
+counter_C_half_rho,base,0,0,0.25,0.5,0.8660254038,-0.25,5,500000,500,0.3934693403,strict local martingale,0.70853,0.0003496122461,0.29147,0.7407543102,0.06314031921,,,,,True
+counter_C_rho,base,0,0,0.5,0.5,0.8660254038,0,0.1,500000,500,0,true martingale,1,0,0,1.000002267,0.0001772279024,,,,,True
+counter_C_rho,base,0,0,0.5,0.5,0.8660254038,0,0.25,500000,500,0,true martingale,1,0,0,0.9998475041,0.0005248145957,,,,,True
+counter_C_rho,base,0,0,0.5,0.5,0.8660254038,0,0.5,500000,500,0,true martingale,1,0,0,0.9964918603,0.001381519756,,,,,True
+counter_C_rho,base,0,0,0.5,0.5,0.8660254038,0,1,500000,500,0,true martingale,1,0,0,0.9851957896,0.004993931458,,,,,True
+counter_C_rho,base,0,0,0.5,0.5,0.8660254038,0,2,500000,500,0,true martingale,1,0,0,0.9484058135,0.01274494012,,,,,True
+counter_C_rho,base,0,0,0.5,0.5,0.8660254038,0,3,500000,500,0,true martingale,1,0,0,0.8996989835,0.01017748487,,,,,True
+counter_C_rho,base,0,0,0.5,0.5,0.8660254038,0,5,500000,500,0,true martingale,1,0,0,0.8806081102,0.01686885156,,,,,True
+counter_C_2rho,base,0,0,1,0.5,0.8660254038,0.5,0.1,500000,500,0,true martingale,1,0,0,0.9999959104,0.0001680489659,,,,,True
+counter_C_2rho,base,0,0,1,0.5,0.8660254038,0.5,0.25,500000,500,0,true martingale,1,0,0,0.9998233693,0.0004366759538,,,,,True
+counter_C_2rho,base,0,0,1,0.5,0.8660254038,0.5,0.5,500000,500,0,true martingale,1,0,0,0.9985248299,0.000902041451,,,,,True
+counter_C_2rho,base,0,0,1,0.5,0.8660254038,0.5,1,500000,500,0,true martingale,1,0,0,0.9986636211,0.002349789308,,,,,True
+counter_C_2rho,base,0,0,1,0.5,0.8660254038,0.5,2,500000,500,0,true martingale,1,0,0,0.9952032096,0.00460218591,,,,,True
+counter_C_2rho,base,0,0,1,0.5,0.8660254038,0.5,3,500000,500,0,true martingale,1,0,0,0.9985978845,0.008736000433,,,,,True
+counter_C_2rho,base,0,0,1,0.5,0.8660254038,0.5,5,500000,500,0,true martingale,1,0,0,0.9939546492,0.009567048644,,,,,True
+drift_C0,base,0.5,-1,0,0.5,0.8660254038,-0.5,0.1,500000,500,,strict local martingale,1,0,0,1.000002809,0.0001777183333,4.412413236e-44,6.185135991e-46,100000,1000,True
+drift_C0,base,0.5,-1,0,0.5,0.8660254038,-0.5,0.25,500000,500,,strict local martingale,1,0,0,0.9998587413,0.000546879888,6.521023514e-12,6.594880631e-14,100000,1000,True
+drift_C0,base,0.5,-1,0,0.5,0.8660254038,-0.5,0.5,500000,500,,strict local martingale,0.999931,8.306058992e-06,6.9e-05,0.9944145716,0.001633462688,6.596879216e-05,5.591648867e-07,100000,1000,True
+drift_C0,base,0.5,-1,0,0.5,0.8660254038,-0.5,1,500000,500,,strict local martingale,0.984565,0.0001223051572,0.015435,0.9666759705,0.008106536335,0.01571728678,0.0001268040735,100000,1000,True
+drift_C0,base,0.5,-1,0,0.5,0.8660254038,-0.5,2,500000,500,,strict local martingale,0.898015,0.0002849583864,0.101985,0.8645060446,0.005383059674,,,,,True
+drift_C0,base,0.5,-1,0,0.5,0.8660254038,-0.5,3,500000,500,,strict local martingale,0.832118,0.0003352573533,0.167882,0.8030654401,0.006123340241,,,,,True
+drift_C0,base,0.5,-1,0,0.5,0.8660254038,-0.5,5,500000,500,,strict local martingale,0.744241,0.0003757578346,0.255759,0.7482409525,0.01785680759,,,,,True
+drift_C_beta,base,0.5,-1,0.5,0.5,0.8660254038,0,0.1,500000,500,,true martingale,1,0,0,0.9999961709,0.0001683823932,,,,,True
+drift_C_beta,base,0.5,-1,0.5,0.5,0.8660254038,0,0.25,500000,500,,true martingale,1,0,0,0.999828089,0.0004457059005,,,,,True
+drift_C_beta,base,0.5,-1,0.5,0.5,0.8660254038,0,0.5,500000,500,,true martingale,1,0,0,0.9981386849,0.0009575136364,,,,,True
+drift_C_beta,base,0.5,-1,0.5,0.5,0.8660254038,0,1,500000,500,,true martingale,1,0,0,0.9962892503,0.002505410242,,,,,True
+drift_C_beta,base,0.5,-1,0.5,0.5,0.8660254038,0,2,500000,500,,true martingale,1,0,0,0.991201425,0.006965553072,,,,,True
+drift_C_beta,base,0.5,-1,0.5,0.5,0.8660254038,0,3,500000,500,,true martingale,1,0,0,0.9884074057,0.009455794032,,,,,True
+drift_C_beta,base,0.5,-1,0.5,0.5,0.8660254038,0,5,500000,500,,true martingale,1,0,0,0.984049074,0.01568812679,,,,,True
+historical,base,0.75,-4,15,-1.2,0.8,16.2,0.1,500000,500,,true martingale,1,0,0,1.000023516,3.277252071e-05,,,,,True
+historical,base,0.75,-4,15,-1.2,0.8,16.2,0.25,500000,500,,true martingale,1,0,0,1.000075046,4.638137005e-05,,,,,True
+historical,base,0.75,-4,15,-1.2,0.8,16.2,0.5,500000,500,,true martingale,1,0,0,1.000058457,5.69789156e-05,,,,,True
+historical,base,0.75,-4,15,-1.2,0.8,16.2,1,500000,500,,true martingale,1,0,0,1.000096298,7.223386154e-05,,,,,True
+historical,base,0.75,-4,15,-1.2,0.8,16.2,2,500000,500,,true martingale,1,0,0,1.00007969,9.73008627e-05,,,,,True
+historical,base,0.75,-4,15,-1.2,0.8,16.2,3,500000,500,,true martingale,1,0,0,1.000164195,0.0001188596821,,,,,True
+historical,base,0.75,-4,15,-1.2,0.8,16.2,5,500000,500,,true martingale,1,0,0,1.000155706,0.0001575965699,,,,,True
+prop_true_to_strict:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,0.1,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_strict:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,0.25,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_strict:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,0.5,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_strict:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,1,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_strict:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,2,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_strict:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,3,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_strict:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,5,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_strict:after,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,0.1,500000,500,,strict local martingale,1,0,0,,,5.447999111e-55,7.668122941e-57,100000,1000,True
+prop_true_to_strict:after,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,0.25,500000,500,,strict local martingale,1,0,0,,,1.03782128e-14,9.977347261e-17,100000,1000,True
+prop_true_to_strict:after,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,0.5,500000,500,,strict local martingale,0.999987,3.605508009e-06,1.3e-05,,,1.352421231e-05,9.637032559e-08,100000,1000,True
+prop_true_to_strict:after,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,1,500000,500,,strict local martingale,0.981106,0.0001348334895,0.018894,,,0.019165367,9.842816271e-05,100000,1000,True
+prop_true_to_strict:after,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,2,500000,500,,strict local martingale,0.771305,0.0003524974361,0.228695,,,,,,,True
+prop_true_to_strict:after,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,3,500000,500,,strict local martingale,0.56471,0.0002848216882,0.43529,,,,,,,True
+prop_true_to_strict:after,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,5,500000,500,,strict local martingale,0.306165,0.0003445159255,0.693835,,,,,,,True
+prop_strict_to_true:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,0.1,500000,500,,strict local martingale,1,0,0,,,5.447999111e-55,7.668122941e-57,100000,1000,True
+prop_strict_to_true:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,0.25,500000,500,,strict local martingale,1,0,0,,,1.03782128e-14,9.977347261e-17,100000,1000,True
+prop_strict_to_true:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,0.5,500000,500,,strict local martingale,0.999987,3.605508009e-06,1.3e-05,,,1.352421231e-05,9.637032559e-08,100000,1000,True
+prop_strict_to_true:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,1,500000,500,,strict local martingale,0.981106,0.0001348334895,0.018894,,,0.019165367,9.842816271e-05,100000,1000,True
+prop_strict_to_true:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,2,500000,500,,strict local martingale,0.771305,0.0003524974361,0.228695,,,,,,,True
+prop_strict_to_true:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,3,500000,500,,strict local martingale,0.56471,0.0002848216882,0.43529,,,,,,,True
+prop_strict_to_true:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,5,500000,500,,strict local martingale,0.306165,0.0003445159255,0.693835,,,,,,,True
+prop_strict_to_true:after,cor43,0.5,0,1,0.5,0.8660254038,0.5,0.1,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_strict_to_true:after,cor43,0.5,0,1,0.5,0.8660254038,0.5,0.25,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_strict_to_true:after,cor43,0.5,0,1,0.5,0.8660254038,0.5,0.5,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_strict_to_true:after,cor43,0.5,0,1,0.5,0.8660254038,0.5,1,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_strict_to_true:after,cor43,0.5,0,1,0.5,0.8660254038,0.5,2,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_strict_to_true:after,cor43,0.5,0,1,0.5,0.8660254038,0.5,3,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_strict_to_true:after,cor43,0.5,0,1,0.5,0.8660254038,0.5,5,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,0.1,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,0.25,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,0.5,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,1,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,2,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,3,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,5,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_true:after,cor43,0.5,0,0.75,0.5,0.8660254038,0.25,0.1,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_true:after,cor43,0.5,0,0.75,0.5,0.8660254038,0.25,0.25,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_true:after,cor43,0.5,0,0.75,0.5,0.8660254038,0.25,0.5,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_true:after,cor43,0.5,0,0.75,0.5,0.8660254038,0.25,1,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_true:after,cor43,0.5,0,0.75,0.5,0.8660254038,0.25,2,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_true:after,cor43,0.5,0,0.75,0.5,0.8660254038,0.25,3,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_true_to_true:after,cor43,0.5,0,0.75,0.5,0.8660254038,0.25,5,500000,500,,true martingale,1,0,0,,,,,,,True
+prop_strict_to_strict:before,cor43,0.5,0,0.25,0.5,0.8660254038,-0.25,0.1,500000,500,,strict local martingale,1,0,0,,,7.337422158e-60,1.053012089e-61,100000,1000,True
+prop_strict_to_strict:before,cor43,0.5,0,0.25,0.5,0.8660254038,-0.25,0.25,500000,500,,strict local martingale,1,0,0,,,2.466769998e-16,2.462435261e-18,100000,1000,True
+prop_strict_to_strict:before,cor43,0.5,0,0.25,0.5,0.8660254038,-0.25,0.5,500000,500,,strict local martingale,0.999999,1e-06,1e-06,,,2.69849568e-06,2.007568909e-08,100000,1000,True
+prop_strict_to_strict:before,cor43,0.5,0,0.25,0.5,0.8660254038,-0.25,1,500000,500,,strict local martingale,0.990761,9.522762149e-05,0.009239,,,0.009473842116,5.151522133e-05,100000,1000,True
+prop_strict_to_strict:before,cor43,0.5,0,0.25,0.5,0.8660254038,-0.25,2,500000,500,,strict local martingale,0.835116,0.0003324857203,0.164884,,,,,,,True
+prop_strict_to_strict:before,cor43,0.5,0,0.25,0.5,0.8660254038,-0.25,3,500000,500,,strict local martingale,0.650501,0.0003354342306,0.349499,,,,,,,True
+prop_strict_to_strict:before,cor43,0.5,0,0.25,0.5,0.8660254038,-0.25,5,500000,500,,strict local martingale,0.391622,0.0002978331675,0.608378,,,,,,,True
+prop_strict_to_strict:after,cor43,0.5,0,0.1,0.5,0.8660254038,-0.4,0.1,500000,500,,strict local martingale,1,0,0,,,1.158003055e-47,1.574371666e-49,100000,1000,True
+prop_strict_to_strict:after,cor43,0.5,0,0.1,0.5,0.8660254038,-0.4,0.25,500000,500,,strict local martingale,1,0,0,,,2.653520037e-12,2.410419402e-14,100000,1000,True
+prop_strict_to_strict:after,cor43,0.5,0,0.1,0.5,0.8660254038,-0.4,0.5,500000,500,,strict local martingale,0.999858,1.191469496e-05,0.000142,,,0.0001419609961,9.347423872e-07,100000,1000,True
+prop_strict_to_strict:after,cor43,0.5,0,0.1,0.5,0.8660254038,-0.4,1,500000,500,,strict local martingale,0.947931,0.0002159785447,0.052069,,,0.05227051375,0.0002424081737,100000,1000,True
+prop_strict_to_strict:after,cor43,0.5,0,0.1,0.5,0.8660254038,-0.4,2,500000,500,,strict local martingale,0.640316,0.0003226686358,0.359684,,,,,,,True
+prop_strict_to_strict:after,cor43,0.5,0,0.1,0.5,0.8660254038,-0.4,3,500000,500,,strict local martingale,0.415699,0.000265137367,0.584301,,,,,,,True
+prop_strict_to_strict:after,cor43,0.5,0,0.1,0.5,0.8660254038,-0.4,5,500000,500,,strict local martingale,0.183484,0.0003408100289,0.816516,,,,,,,True
+deterministic_strict:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,0.1,500000,500,,strict local martingale,1,0,0,,,5.447999111e-55,7.668122941e-57,100000,1000,True
+deterministic_strict:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,0.25,500000,500,,strict local martingale,1,0,0,,,1.03782128e-14,9.977347261e-17,100000,1000,True
+deterministic_strict:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,0.5,500000,500,,strict local martingale,0.999987,3.605508009e-06,1.3e-05,,,1.352421231e-05,9.637032559e-08,100000,1000,True
+deterministic_strict:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,1,500000,500,,strict local martingale,0.981106,0.0001348334895,0.018894,,,0.019165367,9.842816271e-05,100000,1000,True
+deterministic_strict:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,2,500000,500,,strict local martingale,0.771305,0.0003524974361,0.228695,,,,,,,True
+deterministic_strict:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,3,500000,500,,strict local martingale,0.56471,0.0002848216882,0.43529,,,,,,,True
+deterministic_strict:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,5,500000,500,,strict local martingale,0.306165,0.0003445159255,0.693835,,,,,,,True
+deterministic_strict:after,cor43,0.5,-0.8660254038,0.2,0.5,0.8660254038,-0.3,0.1,500000,500,,strict local martingale,1,0,0,,,9.260598488e-57,1.377563475e-58,100000,1000,True
+deterministic_strict:after,cor43,0.5,-0.8660254038,0.2,0.5,0.8660254038,-0.3,0.25,500000,500,,strict local martingale,1,0,0,,,4.135613772e-16,4.504315587e-18,100000,1000,True
+deterministic_strict:after,cor43,0.5,-0.8660254038,0.2,0.5,0.8660254038,-0.3,0.5,500000,500,,strict local martingale,1,0,0,,,9.601986305e-07,8.840695433e-09,100000,1000,True
+deterministic_strict:after,cor43,0.5,-0.8660254038,0.2,0.5,0.8660254038,-0.3,1,500000,500,,strict local martingale,0.997958,4.50961699e-05,0.002042,,,0.002152783059,1.815369233e-05,100000,1000,True
+deterministic_strict:after,cor43,0.5,-0.8660254038,0.2,0.5,0.8660254038,-0.3,2,500000,500,,strict local martingale,0.966177,0.0001775868025,0.033823,,,,,,,True
+deterministic_strict:after,cor43,0.5,-0.8660254038,0.2,0.5,0.8660254038,-0.3,3,500000,500,,strict local martingale,0.929137,0.0002467022338,0.070863,,,,,,,True
+deterministic_strict:after,cor43,0.5,-0.8660254038,0.2,0.5,0.8660254038,-0.3,5,500000,500,,strict local martingale,0.873848,0.0003104183282,0.126152,,,,,,,True
+deterministic_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,0.1,500000,500,,true martingale,1,0,0,,,,,,,True
+deterministic_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,0.25,500000,500,,true martingale,1,0,0,,,,,,,True
+deterministic_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,0.5,500000,500,,true martingale,1,0,0,,,,,,,True
+deterministic_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,1,500000,500,,true martingale,1,0,0,,,,,,,True
+deterministic_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,2,500000,500,,true martingale,1,0,0,,,,,,,True
+deterministic_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,3,500000,500,,true martingale,1,0,0,,,,,,,True
+deterministic_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,5,500000,500,,true martingale,1,0,0,,,,,,,True
+deterministic_true:after,cor43,0.5,-0.8660254038,1,0.5,0.8660254038,0.5,0.1,500000,500,,true martingale,1,0,0,,,,,,,True
+deterministic_true:after,cor43,0.5,-0.8660254038,1,0.5,0.8660254038,0.5,0.25,500000,500,,true martingale,1,0,0,,,,,,,True
+deterministic_true:after,cor43,0.5,-0.8660254038,1,0.5,0.8660254038,0.5,0.5,500000,500,,true martingale,1,0,0,,,,,,,True
+deterministic_true:after,cor43,0.5,-0.8660254038,1,0.5,0.8660254038,0.5,1,500000,500,,true martingale,1,0,0,,,,,,,True
+deterministic_true:after,cor43,0.5,-0.8660254038,1,0.5,0.8660254038,0.5,2,500000,500,,true martingale,1,0,0,,,,,,,True
+deterministic_true:after,cor43,0.5,-0.8660254038,1,0.5,0.8660254038,0.5,3,500000,500,,true martingale,1,0,0,,,,,,,True
+deterministic_true:after,cor43,0.5,-0.8660254038,1,0.5,0.8660254038,0.5,5,500000,500,,true martingale,1,0,0,,,,,,,True
+inverse_strict:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,0.1,500000,500,,strict local martingale,1,0,0,,,5.447999111e-55,7.668122941e-57,100000,1000,True
+inverse_strict:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,0.25,500000,500,,strict local martingale,1,0,0,,,1.03782128e-14,9.977347261e-17,100000,1000,True
+inverse_strict:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,0.5,500000,500,,strict local martingale,0.999987,3.605508009e-06,1.3e-05,,,1.352421231e-05,9.637032559e-08,100000,1000,True
+inverse_strict:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,1,500000,500,,strict local martingale,0.981106,0.0001348334895,0.018894,,,0.019165367,9.842816271e-05,100000,1000,True
+inverse_strict:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,2,500000,500,,strict local martingale,0.771305,0.0003524974361,0.228695,,,,,,,True
+inverse_strict:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,3,500000,500,,strict local martingale,0.56471,0.0002848216882,0.43529,,,,,,,True
+inverse_strict:before,cor43,0.5,0,0.2,0.5,0.8660254038,-0.3,5,500000,500,,strict local martingale,0.306165,0.0003445159255,0.693835,,,,,,,True
+inverse_strict:after,cor43,0.2401923789,0,0.2,0.5,0.8660254038,-0.3,0.1,500000,500,,strict local martingale,1,0,0,,,4.306919858e-55,6.024081605e-57,100000,1000,True
+inverse_strict:after,cor43,0.2401923789,0,0.2,0.5,0.8660254038,-0.3,0.25,500000,500,,strict local martingale,1,0,0,,,8.095738212e-15,7.859952158e-17,100000,1000,True
+inverse_strict:after,cor43,0.2401923789,0,0.2,0.5,0.8660254038,-0.3,0.5,500000,500,,strict local martingale,0.999989,3.316591624e-06,1.1e-05,,,1.049176291e-05,7.607453658e-08,100000,1000,True
+inverse_strict:after,cor43,0.2401923789,0,0.2,0.5,0.8660254038,-0.3,1,500000,500,,strict local martingale,0.985291,0.000119483552,0.014709,,,0.01486864905,8.001132737e-05,100000,1000,True
+inverse_strict:after,cor43,0.2401923789,0,0.2,0.5,0.8660254038,-0.3,2,500000,500,,strict local martingale,0.823448,0.0003379748675,0.176552,,,,,,,True
+inverse_strict:after,cor43,0.2401923789,0,0.2,0.5,0.8660254038,-0.3,3,500000,500,,strict local martingale,0.669311,0.0003393240352,0.330689,,,,,,,True
+inverse_strict:after,cor43,0.2401923789,0,0.2,0.5,0.8660254038,-0.3,5,500000,500,,strict local martingale,0.47489,0.0002677781156,0.52511,,,,,,,True
+inverse_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,0.1,500000,500,,true martingale,1,0,0,,,,,,,True
+inverse_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,0.25,500000,500,,true martingale,1,0,0,,,,,,,True
+inverse_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,0.5,500000,500,,true martingale,1,0,0,,,,,,,True
+inverse_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,1,500000,500,,true martingale,1,0,0,,,,,,,True
+inverse_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,2,500000,500,,true martingale,1,0,0,,,,,,,True
+inverse_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,3,500000,500,,true martingale,1,0,0,,,,,,,True
+inverse_true:before,cor43,0.5,0,1,0.5,0.8660254038,0.5,5,500000,500,,true martingale,1,0,0,,,,,,,True
+inverse_true:after,cor43,0.2401923789,0,1,0.5,0.8660254038,0.5,0.1,500000,500,,true martingale,1,0,0,,,,,,,True
+inverse_true:after,cor43,0.2401923789,0,1,0.5,0.8660254038,0.5,0.25,500000,500,,true martingale,1,0,0,,,,,,,True
+inverse_true:after,cor43,0.2401923789,0,1,0.5,0.8660254038,0.5,0.5,500000,500,,true martingale,1,0,0,,,,,,,True
+inverse_true:after,cor43,0.2401923789,0,1,0.5,0.8660254038,0.5,1,500000,500,,true martingale,1,0,0,,,,,,,True
+inverse_true:after,cor43,0.2401923789,0,1,0.5,0.8660254038,0.5,2,500000,500,,true martingale,1,0,0,,,,,,,True
+inverse_true:after,cor43,0.2401923789,0,1,0.5,0.8660254038,0.5,3,500000,500,,true martingale,1,0,0,,,,,,,True
+inverse_true:after,cor43,0.2401923789,0,1,0.5,0.8660254038,0.5,5,500000,500,,true martingale,1,0,0,,,,,,,True
+counter_C0,refinement,0,0,0,0.5,0.8660254038,-0.5,0.5,100000,2000,0.6321205588,strict local martingale,0.99948,5.096392816e-05,0.00052,,,,,,,True
+counter_C0,refinement,0,0,0,0.5,0.8660254038,-0.5,1,100000,2000,0.6321205588,strict local martingale,0.93244,0.0005405177015,0.06756,,,,,,,True

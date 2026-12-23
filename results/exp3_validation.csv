@@ -1,0 +1,15 @@
+model,set,parameters,reference,degree,quotes,dropped,max_gap_1e-4_vol_points,quotes_above_tolerance,median_gap_1e-4_vol_points,worst_days,worst_log_moneyness,paper_table5_1e-4_vol_points,within_tolerance,worst_reference_price,gap_refined_reference,gap_refined_both
+heston,1,x0=0.01 theta=0.042 dep=-0.85 volvol=0.5 kappa=3.5,closed_form,88,25,3,0.00710157,0,5.42733e-07,30,-0.1,0.01,True,5.11116e-09,,
+heston,2,x0=0.04 theta=0.04 dep=-0.7 volvol=1 kappa=2,closed_form,88,28,0,0.0100772,0,1.03473e-07,12,-0.15,0.01,True,1.06153e-09,,
+signed_gaussian,1,x0=0.1 theta=0.06 dep=-0.74 volvol=0.5 kappa=2.7,closed_form,88,27,1,6.42042,0,4.12281e-07,12,-0.1,0.24,True,2.65535e-10,6.42475,0.00865333
+signed_gaussian,2,x0=0.2 theta=0.18 dep=-0.5 volvol=0.3 kappa=4,closed_form,88,28,0,4.81533,0,3.09719e-05,12,-0.15,0.24,True,1.97658e-08,4.81507,0.00139582
+exp_ou,1,x0=0.1 theta=-1.897 dep=-0.7 volvol=1.2 kappa=3,finite_difference,88,25,3,9.88302,0,8.90774e-05,12,0.15,0.29,True,1.43378e-09,9.34414,103.876
+exp_ou,2,x0=0.25 theta=-1.609 dep=-0.8 volvol=2 kappa=5,finite_difference,88,28,0,3445.62,1,7.12796e-06,12,-0.15,0.29,False,8.64161e-09,3433.68,6.18139
+linear_logsv,1,x0=0.1 theta=0.15 dep=-1 volvol=0.8 kappa=4,finite_difference,88,25,3,2.09387,0,5.24902e-05,60,-0.15,0.01,True,1.72108e-08,0.895119,
+linear_logsv,2,x0=0.2 theta=0.18 dep=-0.5 volvol=1.5 kappa=2,finite_difference,88,28,0,0.0180457,0,1.07522e-05,12,-0.15,0.01,True,2.66338e-07,,
+quad_logsv,1,x0=0.095 theta=0.205 dep=-2.5 volvol=3.07 kappa=4.2 kappa2=15.09,finite_difference,88,28,0,0.150392,0,3.03456e-05,12,-0.15,0.1,True,2.48748e-09,,
+quad_logsv,2,x0=0.095 theta=0.178 dep=-1.21 volvol=0.8 kappa=4.2 kappa2=15.09,finite_difference,88,25,3,2.67925,0,2.20904e-05,30,-0.1,0.1,True,5.11198e-09,0.0442111,
+garch,1,x0=0.01 theta=0.04 dep=-0.75 volvol=1.8 kappa=4,finite_difference,88,25,3,1.61282,0,4.89282e-05,12,0.15,0.01,True,1.88693e-10,0.249868,
+garch,2,x0=0.04 theta=0.0324 dep=-0.6 volvol=3 kappa=6,finite_difference,88,28,0,2.31993,0,0.000128366,12,-0.15,0.01,True,2.11315e-09,0.104453,
+three_halves,1,x0=0.01 theta=100 dep=-0.7 volvol=10 kappa=4,closed_form,98,24,4,0.995579,0,4.67891e-05,12,0.1,10.87,True,1.53902e-08,,
+three_halves,2,x0=0.01 theta=2 dep=-0.7 volvol=20 kappa=0.08,closed_form,98,25,3,50.8077,1,0.412292,60,-0.15,10.87,False,1.57241e-08,50.8078,3.4366

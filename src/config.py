@@ -50,6 +50,55 @@ STATIONARY_YEARS = 20.0
 STATIONARY_DT = 1.0 / 500.0
 # Stationary-law parameter sets (A, B, C, v): GIG, inverse-gamma, gamma; unit: annual; not specified.
 STATIONARY_CASES = ((0.5, 0.0, 2.0, 1.0), (0.5, -1.0, 0.0, 1.0), (0.0, 2.0, 2.0, 1.0))
+# Orthogonal loading eps = sqrt(v^2 - beta^2) of the normalised examples; unit: annual volatility.
+MART_EPS = (MART_V**2 - MART_RHO**2) ** 0.5
+# Parameter sets (name, A, B, C, beta, eps) of the defect table: counterexample of Section 4 at
+# C in {0, rho/2, rho, 2 rho}, sets with A > 0, and a historical-calibration regime; unit: annual.
+MART_DEFECT_CASES = (
+    ("counter_C0", 0.0, 0.0, 0.0, MART_RHO, MART_EPS),
+    ("counter_C_half_rho", 0.0, 0.0, 0.5 * MART_RHO, MART_RHO, MART_EPS),
+    ("counter_C_rho", 0.0, 0.0, MART_RHO, MART_RHO, MART_EPS),
+    ("counter_C_2rho", 0.0, 0.0, 2.0 * MART_RHO, MART_RHO, MART_EPS),
+    ("drift_C0", 0.5, -1.0, 0.0, MART_RHO, MART_EPS),
+    ("drift_C_beta", 0.5, -1.0, MART_RHO, MART_RHO, MART_EPS),
+    ("historical", 0.75, -4.0, 15.0, -1.2, 0.8),
+)
+# W1 kernels of Corollary 4.3 (name, C, d1, h1, k1) applied to (A, B, beta, eps) = MART_COR43_BASE;
+# d1, h1, k1 are the deterministic, proportional and inverse loadings; unit: annual; not specified.
+MART_COR43_BASE = (0.5, 0.0, MART_RHO, MART_EPS)
+MART_COR43_CASES = (
+    ("prop_true_to_strict", 1.0, 0.0, 0.8 / MART_EPS, 0.0),
+    ("prop_strict_to_true", 0.2, 0.0, -0.8 / MART_EPS, 0.0),
+    ("prop_true_to_true", 1.0, 0.0, 0.25 / MART_EPS, 0.0),
+    ("prop_strict_to_strict", 0.25, 0.0, 0.15 / MART_EPS, 0.0),
+    ("deterministic_strict", 0.2, -1.0, 0.0, 0.0),
+    ("deterministic_true", 1.0, -1.0, 0.0, 0.0),
+    ("inverse_strict", 0.2, 0.0, 0.0, -0.3),
+    ("inverse_true", 1.0, 0.0, 0.0, -0.3),
+)
+# Kernel-validity cases (A, B, C, beta, eps) under P and target Q-drift constants: C_Q of the
+# proportional kernel (Corollary 4.2) and A_N of the inverse kernel (Appendix B.3); not specified.
+MART_PROPORTIONAL_BASE = (0.5, -1.0, 0.25, MART_RHO, MART_EPS)
+MART_PROPORTIONAL_TARGETS = (-1.0, -0.5, 0.0, 0.5)
+MART_INVERSE_BASE = (0.5, -1.0, 0.5, MART_RHO, MART_EPS)
+MART_INVERSE_TARGETS = (-0.5, -0.25, 0.0, 0.25)
+# Horizon and antithetic pairs of the kernel-validity table; unit: years, pairs; not specified.
+MART_KERNEL_HORIZON = 1.0
+MART_KERNEL_PAIRS = 100_000
+# Importance sampling of short-horizon explosion probabilities: paths, time steps per horizon and
+# horizons; unit: paths, steps, years; not specified in the paper.
+MART_IS_PATHS = 100_000
+MART_IS_STEPS = 1000
+MART_IS_HORIZONS = (0.1, 0.25, 0.5, 1.0)
+# Time-step refinement check: set name, refinement factor, pairs and horizons; not specified.
+MART_REFINE_CASE = "counter_C0"
+MART_REFINE = 4
+MART_REFINE_PAIRS = 100_000
+MART_REFINE_HORIZONS = (0.5, 1.0)
+# Upper limits of the numerical Feller test (62)-(64); unit: annual volatility; not specified.
+MART_FELLER_POINTS = (5.0, 10.0, 20.0, 40.0)
+# Orders m of the invariant moments (45) compared with quadrature; unit: none; not specified.
+STATIONARY_MOMENTS = (-2.0, -0.5, 0.5, 1.0, 2.0, 2.5)
 
 # ---------------------------------------------------------------------------
 # Spectral pricing method (experiments 3, 6, 7)
@@ -107,6 +156,56 @@ CONTROL_VARIATE_VOL = 0.20
 # Table 5 largest implied-volatility gaps; unit: 1e-4 volatility points; Table 5.
 TABLE5_GAPS = {"heston": 0.01, "signed_gaussian": 0.24, "exp_ou": 0.29, "linear_logsv": 0.01,
                "quad_logsv": 0.10, "garch": 0.01, "three_halves": 10.87}
+# Stated tolerance of the validation; unit: 1e-4 volatility points; Table 5.
+VALID_TOLERANCE = 50.0
+# Quotes with a reference price over the forward below this value are dropped; unit: none;
+# threshold not specified in the paper.
+VALID_MIN_PRICE = 1e-10
+# Decimal digits of the confluent hypergeometric function of the 3/2 closed form; unit: digits;
+# not specified in the paper.
+HYP1F1_DIGITS = 25
+# Validation parameter sets (model, x0, theta, dep, volvol, kappa[, kappa2]) in the coordinates of
+# specs.SVParams; unit: annual; not specified in the paper except the first quad_logsv set (Table 8).
+VALID_PARAMS = (
+    ("heston", 0.01, 0.042, -0.85, 0.5, 3.5),
+    ("heston", 0.04, 0.04, -0.7, 1.0, 2.0),
+    ("signed_gaussian", 0.10, 0.06, -0.74, 0.5, 2.7),
+    ("signed_gaussian", 0.20, 0.18, -0.5, 0.3, 4.0),
+    ("exp_ou", 0.10, -1.8971199848858813, -0.7, 1.2, 3.0),
+    ("exp_ou", 0.25, -1.6094379124341003, -0.8, 2.0, 5.0),
+    ("linear_logsv", 0.10, 0.15, -1.0, 0.8, 4.0),
+    ("linear_logsv", 0.20, 0.18, -0.5, 1.5, 2.0),
+    ("quad_logsv", 0.095, 0.205, -2.5, 3.07, 4.2, 15.09),
+    ("quad_logsv", 0.095, 0.178, -1.21, 0.8, 4.2, 15.09),
+    ("garch", 0.01, 0.04, -0.75, 1.8, 4.0),
+    ("garch", 0.04, 0.0324, -0.6, 3.0, 6.0),
+    ("three_halves", 0.01, 100.0, -0.7, 10.0, 4.0),
+    # stationary shape 2 + 2c/nu^2 = 2.01, the floor of the search
+    ("three_halves", 0.01, 2.0, -0.7, 20.0, 0.08),
+)
+# Parameter sets without the martingale property, for the diagnostics; unit: annual; not specified.
+DIAG_STRICT_LOCAL_PARAMS = (
+    ("exp_ou", 0.20, -1.6094379124341003, 0.7, 1.2, 3.0),
+    ("linear_logsv", 0.20, 0.18, 1.0, 0.8, 4.0),
+    ("quad_logsv", 0.20, 0.18, 2.0, 1.0, 4.0, 0.5),
+    ("garch", 0.04, 0.04, 0.7, 1.8, 4.0),
+    ("three_halves", 1.0, 0.05, 0.9, 1.0, 0.04),
+)
+# Maturities of the diagnostics; unit: years; not specified in the paper.
+DIAG_MATURITIES = (12.0 / 365.0, 93.0 / 365.0, 1.0)
+# Frequencies and real parts of Phi of the bound |E| <= 1; unit: none; not specified in the paper.
+DIAG_FREQUENCIES = (0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0, 256.0, 512.0, 1024.0)
+DIAG_REAL_PARTS = (-1.0, -0.75, -0.5, -0.25, 0.0)
+# A largest gap above this value is investigated by refining the reference and, if it persists,
+# the method; unit: 1e-4 volatility points; not specified in the paper.
+REFINED_GAP_THRESHOLD = 1.0
+# Refined finite-difference meshes, quadrature order of closed forms, collocation degree and 3/2
+# half-width (upper end of the range of Appendix C); unit: counts, points, degree, log variance;
+# not specified in the paper.
+REFINED_FD_MESHES = ((1800, 144), (3600, 288))
+REFINED_QUAD_ORDER_CLOSED = 96
+REFINED_DEGREE = 130
+REFINED_WIDTH_THREE_HALVES = 9.0
 
 # ---------------------------------------------------------------------------
 # Experiment 4: historical filter (Appendix D)
@@ -121,7 +220,7 @@ PRICE_TICKERS = {"SPX": "SPY", "GLD": "GLD", "TLT": "TLT", "BTC": "X:BTCUSD"}
 # Volatility index of each equity-type asset; unit: Yahoo symbol; Section 7 (BTC uses Deribit DVOL).
 VOL_INDEX = {"SPX": "^VIX", "GLD": "^GVZ", "TLT": "^VXTLT"}
 # Last date of each loaded history; unit: date; the last surface of each asset.
-HISTORY_END = {"SPX": "2026-07-15", "GLD": "2026-07-15", "TLT": "2026-07-15", "BTC": "2024-03-01"}
+HISTORY_END = {"SPX": "2026-07-15", "GLD": "2026-07-15", "TLT": "2026-07-15", "BTC": "2024-04-01"}
 # Warm-up observations excluded from the likelihood; unit: observations; Appendix D.
 FILTER_WARMUP = 21
 # Initial filter standard deviation of log sigma; unit: log volatility; Appendix D.
@@ -164,6 +263,50 @@ SKEW_END = {"SPX": "2026-10-28", "GLD": "2026-10-28", "TLT": "2026-10-28", "BTC"
 # First date with NBBO option quotes; earlier months use daily closing prices; unit: date;
 # data-provider coverage.
 QUOTES_FROM = "2022-03-07"
+# Smallest window of the regression in spans while fewer than SPAN_WINDOWS spans exist;
+# unit: spans; not specified in the paper.
+MIN_WINDOW_SPANS = 1
+# Start of index histories published from launch only (VXTLT: earlier values are
+# back-calculated); unit: date; Section 7.2.
+LEVERAGE_START = {"TLT": "2015-04-22", "BTC": "2021-03-24"}
+# Largest distance of the chosen strike's absolute delta from SKEW_DELTA; unit: none;
+# not specified in the paper.
+SKEW_DELTA_TOL = 0.10
+# Half-width of the listed-strike request: width * index * sqrt(100/365) + margin;
+# unit: log moneyness; not specified.
+SKEW_STRIKE_WIDTH = 2.0
+SKEW_STRIKE_MARGIN = 0.03
+# First-pass strike range, |log(K/F)| / (index * sqrt(T)); unit: none; not specified.
+SKEW_SEARCH_RANGE = (0.15, 1.7)
+# Strikes per expiry: first pass and second pass (per type), put-call parity pairs, by price source
+# (more for closing prices, where many strikes did not trade); unit: strikes; not specified.
+SKEW_STRIKES = {"nbbo": (8, 8, 7), "close": (30, 16, 15)}
+# An expiry is eligible if it lists SKEW_MIN_STRIKES strikes within SKEW_NEAR_BAND of spot;
+# unit: strikes, relative distance; not specified.
+SKEW_MIN_STRIKES = 4
+SKEW_NEAR_BAND = 0.05
+# Largest maturity distance of the replacement of an expiry without usable prices; unit: days;
+# not specified.
+SKEW_SUBSTITUTE_DAYS = 15
+# Largest relative distance of the parity forward from spot carried forward; unit: none; not specified.
+SKEW_FORWARD_TOL = 0.04
+# Waiting time and attempts when the bar service limits the request rate; unit: seconds, attempts.
+SKEW_RETRY_SECONDS = 30
+SKEW_RETRIES = 40
+# BTC months without a quote file: trade window before 08:00 UTC and largest number of strikes
+# requested per expiry; unit: hours, strikes; not specified.
+BTC_TRADE_HOURS = 24
+BTC_TRADE_STRIKES = 40
+# Sub-period of the gold counts; unit: date; Section 7.2.
+GOLD_SUBPERIOD = ("2023-01-01", "2025-12-31")
+# Month-ends downloaded concurrently; unit: month-ends; hardware choice.
+SKEW_THREADS = 4
+# Published sign counts: months, beta > 0, skew > 0, both, both with band above zero
+# (None where the paper gives no number); unit: months; Section 7.2.
+PAPER_SIGN_COUNTS = {"SPX": (111, 0, 0, 0, 0), "GLD": (129, 86, 84, 69, 54), "TLT": (127, 50, None, 26, 8),
+                     "BTC": (26, None, None, 7, 7), "GLD 2023-2025": (36, 36, None, 23, 23)}
+# Published share of days with the span-65 band above and below zero; unit: percent; Section 7.2.
+PAPER_BAND_COVERAGE = {"SPX": (0.0, 100.0), "GLD": (31.2, 21.3), "TLT": (16.1, 24.0), "BTC": (14.5, 42.9)}
 
 # ---------------------------------------------------------------------------
 # Experiments 6 and 7: option panel (Sections 7.4 and 7.5)
@@ -198,7 +341,7 @@ AMERICAN_GRID = (200, 100)
 # Search box per model: level, dependence, volatility of volatility; level in annual volatility; Table 13.
 BOX_LEVEL = {"heston": (0.02, 1.0), "signed_gaussian": (0.01, 1.0), "exp_ou": (0.01, 1.0),
              "linear_logsv": (0.01, 1.0), "quad_logsv": (0.01, 1.0), "garch": (0.01, 1.0),
-             "three_halves": (0.01, 3.0)}
+             "three_halves": (0.01, 5.0)}
 BOX_DEPENDENCE = {"heston": (-0.98, 0.8), "signed_gaussian": (-0.98, 0.8), "exp_ou": (-0.98, 0.0),
                   "linear_logsv": (-3.0, 0.0), "quad_logsv": (-3.0, 3.0), "garch": (-0.98, 0.0),
                   "three_halves": (-0.98, 0.8)}

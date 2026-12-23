@@ -439,3 +439,56 @@ def btc_option_snapshot(date: str) -> pd.DataFrame:
                                        "ask_price", "underlying_price"])
     frame["expiry"] = pd.to_datetime(frame["expiration"], unit="us", utc=True)
     return frame.rename(columns={"strike_price": "strike", "bid_price": "bid", "ask_price": "ask"})
+
+
+def btc_snapshot_available(date: str) -> bool:
+    """Whether the Tardis quotes of ``date`` can be served: cached, or the download is not refused."""
+    if _cache_path("tardis", date, ".csv").exists():
+        return True
+    day = pd.Timestamp(date)
+    url = TARDIS_URL.format(y=day.year, m=f"{day.month:02d}")
+    with requests.get(url, stream=True, timeout=120) as response:
+        return response.status_code == 200
+
+
+def btc_option_trades(instruments: list[str], end: str, hours: int = 24) -> pd.DataFrame:
+    """Last traded price of each Deribit BTC option in the ``hours`` before ``end`` (UTC).
+
+    Prices are in BTC and come from hourly candles; ``time`` is the end of the last candle with
+    volume. Instruments that do not exist or did not trade are omitted.
+    """
+    path = _cache_path("deribit_trades", [sorted(instruments), end, hours], ".csv")
+    if not path.exists():
+        close = int(pd.Timestamp(end, tz="UTC").timestamp() * 1000)
+
+        def one(instrument: str) -> dict | None:
+            params = {"instrument_name": instrument, "resolution": "60",
+                      "start_timestamp": close - hours * 3_600_000, "end_timestamp": close - 3_600_000}
+            for attempt in range(8):
+                response = _get(f"{DERIBIT_ROOT}/get_tradingview_chart_data", params)
+                body = response.json()
+                error = body.get("error")
+                if not error:
+                    break
+                if error.get("code") != 10028:  # anything but the rate limit: no such instrument
+                    if response.status_code != 400:
+                        raise DataError(f"Deribit {instrument}: {error}")
+                    return None
+                time.sleep(2**attempt)
+            else:
+                raise DataError("Deribit rate limit")
+            result = body["result"]
+            traded = [(t, c) for t, c, v in zip(result.get("ticks", []), result.get("close", []),
+                                                result.get("volume", [])) if v > 0]
+            if not traded:
+                return None
+            tick, price = traded[-1]
+            return {"instrument": instrument, "price": price, "time": tick + 3_600_000}
+
+        with ThreadPoolExecutor(MAX_PARALLEL * 2) as pool:
+            rows = [r for r in pool.map(one, instruments) if r]
+        frame = pd.DataFrame(rows, columns=["instrument", "price", "time"])
+        _write_atomic(path, frame.to_csv(index=False).encode())
+    frame = pd.read_csv(path)
+    frame["time"] = pd.to_datetime(frame["time"], unit="ms", utc=True)
+    return frame
