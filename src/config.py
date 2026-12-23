@@ -116,6 +116,12 @@ DAYS_PER_YEAR = {"SPX": 252, "GLD": 252, "TLT": 252, "BTC": 365}
 # Estimation samples of the four example surfaces; unit: date; Table 14 caption.
 FILTER_SAMPLES = {"SPX": ("2003-09-22", "2026-07-14"), "GLD": ("2009-01-02", "2024-03-27"),
                   "TLT": ("2015-04-22", "2024-08-01"), "BTC": ("2021-03-25", "2024-03-03")}
+# Price series of each asset (SPY stands in for the S&P 500 index); unit: ticker; Section 7.
+PRICE_TICKERS = {"SPX": "SPY", "GLD": "GLD", "TLT": "TLT", "BTC": "X:BTCUSD"}
+# Volatility index of each equity-type asset; unit: Yahoo symbol; Section 7 (BTC uses Deribit DVOL).
+VOL_INDEX = {"SPX": "^VIX", "GLD": "^GVZ", "TLT": "^VXTLT"}
+# Last date of each loaded history; unit: date; the last surface of each asset.
+HISTORY_END = {"SPX": "2026-07-15", "GLD": "2026-07-15", "TLT": "2026-07-15", "BTC": "2024-03-01"}
 # Warm-up observations excluded from the likelihood; unit: observations; Appendix D.
 FILTER_WARMUP = 21
 # Initial filter standard deviation of log sigma; unit: log volatility; Appendix D.
