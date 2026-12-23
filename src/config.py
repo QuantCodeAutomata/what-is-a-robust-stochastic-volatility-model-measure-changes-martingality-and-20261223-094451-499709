@@ -175,6 +175,8 @@ BTC_DATES = ("2022-07-01", "2022-10-01", "2022-12-01", "2023-04-01", "2023-07-01
 EXAMPLE_SURFACES = (("SPX", "2026-07-15"), ("GLD", "2024-03-28"), ("TLT", "2024-08-02"), ("BTC", "2024-03-01"))
 # Target expiries of each surface; unit: days; Section 7.1.
 PANEL_EXPIRY_DAYS = (12, 30, 60, 90)
+# New York time of the end-of-day quote snapshot of equity options; the paper does not specify it
+QUOTE_TIME = "15:45"
 # Quote screen: maximum |log(K/F)|; unit: none; Section 7.1.
 MAX_LOG_MONEYNESS = 0.15
 # Quote screen: maximum bid-ask spread in implied volatility; unit: volatility; Section 7.1.
@@ -208,8 +210,10 @@ BOX_HESTON_V0_BTC = (0.0004, 2.25)
 BOX_HESTON_V0_BTC_MARCH = (0.0004, 0.64)
 # Collocation degree and quadrature order of the calibration search (final values use CHEB_DEGREE
 # and QUAD_ORDER); unit: degree, points; not specified in the paper.
-SEARCH_DEGREE = 48
-SEARCH_QUAD_ORDER = 20
+SEARCH_DEGREE = 40
+SEARCH_QUAD_ORDER = 16
+# Fourier tail tolerance of the calibration search; unit: none; not specified.
+SEARCH_TAIL_TOL = 1e-8
 # Maximum residual evaluations of search and polishing stages; unit: evaluations; not specified.
 SEARCH_MAX_NFEV = 40
 POLISH_MAX_NFEV = 6

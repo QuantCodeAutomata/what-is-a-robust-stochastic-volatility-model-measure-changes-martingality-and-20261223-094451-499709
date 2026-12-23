@@ -25,6 +25,8 @@ import requests
 import yfinance as yf
 from dotenv import load_dotenv
 
+from src import config
+
 API_ROOT = "https://quantx-api.limex.pro/apis/dataloader"
 MASSIVE_ROOT = "https://api.massive.com"
 DERIBIT_ROOT = "https://www.deribit.com/api/v2/public"
@@ -331,9 +333,9 @@ def option_contracts(underlying: str, as_of: str, expiry_from: str, expiry_to: s
 
 
 def eod_quotes(tickers: list[str], date: str) -> pd.DataFrame:
-    """Last NBBO of each contract at or before 16:00 New York time: ticker, bid, ask."""
-    close = pd.Timestamp(f"{date} 16:00", tz="America/New_York").tz_convert("UTC")
-    start = close - pd.Timedelta(hours=6.5)
+    """Last NBBO of each contract at or before ``config.QUOTE_TIME`` New York: ticker, bid, ask."""
+    close = pd.Timestamp(f"{date} {config.QUOTE_TIME}", tz="America/New_York").tz_convert("UTC")
+    start = close - pd.Timedelta(hours=6)
 
     def one(ticker: str) -> dict | None:
         rows = massive_get(f"/v3/quotes/{ticker}", {
