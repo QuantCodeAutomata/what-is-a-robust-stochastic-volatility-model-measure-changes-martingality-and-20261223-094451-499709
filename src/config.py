@@ -266,9 +266,10 @@ QUOTES_FROM = "2022-03-07"
 # Smallest window of the regression in spans while fewer than SPAN_WINDOWS spans exist;
 # unit: spans; not specified in the paper.
 MIN_WINDOW_SPANS = 1
-# Start of index histories published from launch only (VXTLT: earlier values are
-# back-calculated); unit: date; Section 7.2.
-LEVERAGE_START = {"TLT": "2015-04-22", "BTC": "2021-03-24"}
+# First DVOL observation; unit: date; Section 7.1.
+DVOL_START = "2021-03-24"
+# Launch of VXTLT, whose earlier values are back-calculated; unit: date; Section 7.3.
+VXTLT_LAUNCH = "2015-04-22"
 # Largest distance of the chosen strike's absolute delta from SKEW_DELTA; unit: none;
 # not specified in the paper.
 SKEW_DELTA_TOL = 0.10

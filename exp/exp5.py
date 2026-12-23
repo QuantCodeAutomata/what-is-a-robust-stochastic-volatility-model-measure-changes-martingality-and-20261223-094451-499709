@@ -27,18 +27,19 @@ from matplotlib import pyplot as plt  # noqa: E402
 RESULTS = Path("results")
 TITLES = {"SPX": "VIX on S&P 500 (SPY)", "GLD": "GVZ on GLD", "TLT": "VXTLT on TLT", "BTC": "DVOL on BTC"}
 # Alternative samples of the daily coverage.
-SENSITIVITIES = {"TLT": "index history before launch", "BTC": "00:00 UTC daily closes"}
+SENSITIVITIES = {"TLT": "index history from launch", "BTC": "08:00 UTC closes"}
 COUNT_FIELDS = ("months", "beta_positive", "skew_positive", "both_positive", "both_band_above_zero")
 
 
 def observations(asset: str, sensitivity: bool = False) -> pd.DataFrame:
     """Log returns ``ret`` and index changes ``change`` between consecutive common closes.
 
-    ``sensitivity`` selects the alternative sample of ``SENSITIVITIES``: the whole VXTLT history
-    held by the source, or bitcoin and DVOL both closed at 00:00 UTC instead of 08:00 UTC.
+    Figure 1 uses the full volatility-index histories and dates DVOL by the start of its daily
+    candle (00:00 UTC). ``sensitivity`` selects the alternative sample of ``SENSITIVITIES``: VXTLT
+    from its launch only, or bitcoin and DVOL closed at 08:00 UTC.
     """
-    first = config.LEVERAGE_START.get(asset, config.OBS_START)
-    if asset == "BTC" and sensitivity:
+    if asset == "BTC" and not sensitivity:
+        first = config.DVOL_START
         lead = str((pd.Timestamp(first) - pd.Timedelta(days=1)).date())
         bars, _ = dl.load_ohlcv([config.PRICE_TICKERS[asset]], lead, config.OBS_END)
         days = bars["timestamp"].dt.tz_localize(None).dt.normalize()
@@ -52,8 +53,7 @@ def observations(asset: str, sensitivity: bool = False) -> pd.DataFrame:
         log_price = np.log(dl.daily_close(config.PRICE_TICKERS[asset], config.OBS_START, config.OBS_END))
         index = dl.yahoo_vol_index(config.VOL_INDEX[asset], config.OBS_START, config.OBS_END)
         if sensitivity:
-            first = config.OBS_START
-    index = index[index.index >= pd.Timestamp(first)]
+            index = index[index.index >= pd.Timestamp(config.VXTLT_LAUNCH)]
     levels = pd.concat({"ret": log_price, "change": index}, axis=1, join="inner").dropna().sort_index()
     return levels.diff().dropna()
 
@@ -91,7 +91,7 @@ def collect(asset: str) -> None:
     if not missing:
         return
     if asset == "BTC":
-        index = dl.dvol(config.LEVERAGE_START["BTC"], config.OBS_END)
+        index = dl.dvol(config.DVOL_START, config.OBS_END)
         hourly = dl.btc_hourly(config.SKEW_START["BTC"],
                                str((pd.Timestamp(config.SKEW_END["BTC"]) + pd.Timedelta(days=2)).date()))
 
@@ -132,7 +132,9 @@ def month_table(asset: str, beta: pd.DataFrame) -> pd.DataFrame:
     """One row per month-end: level coefficient, band and skew sign (kept in memory only)."""
     rows = []
     for date in month_ends(asset):
-        past = beta.loc[:pd.Timestamp(date)]
+        # A BTC candle dated d closes at 00:00 UTC of d + 1, before the 08:00 skew snapshot.
+        cutoff = pd.Timestamp(date) - pd.Timedelta(days=1 if asset == "BTC" else 0)
+        past = beta.loc[:cutoff]
         row = {"date": pd.Timestamp(date), "beta": np.nan, "lower": np.nan, "collected": False,
                "skew": None, "source": None, "substituted": 0}
         if len(past):

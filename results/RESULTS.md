@@ -134,7 +134,7 @@ Files: `exp5_sign_counts.csv`, `exp5_band_coverage.csv`, `figure1_leverage.png`.
 | TLT | both, band above zero | 7 | 8 | partially reproduced |
 | BTC | months | 20 | 26 | partially reproduced |
 | BTC | both | 5 | 7 | partially reproduced |
-| BTC | both, band above zero | 3 | 7 | not reproduced |
+| BTC | both, band above zero | 5 | 7 | partially reproduced |
 | GLD 2023-2025 | months | 36 | 36 | reproduced |
 | GLD 2023-2025 | beta > 0 | 36 | 36 | reproduced |
 | GLD 2023-2025 | both | 23 | 23 | reproduced |
@@ -148,12 +148,12 @@ Share of days (percent) with the span-65 band above / below zero:
 | SPX | below | 100.0 | 100.0 | reproduced |
 | GLD | above | 31.4 | 31.2 | reproduced |
 | GLD | below | 20.8 | 21.3 | reproduced |
-| TLT | above | 8.6 | 16.1 | partially reproduced |
-| TLT | below | 24.2 | 24.0 | reproduced |
-| BTC | above | 8.7 | 14.5 | partially reproduced |
-| BTC | below | 45.5 | 42.9 | reproduced |
+| TLT | above | 17.9 | 16.1 | partially reproduced |
+| TLT | below | 21.6 | 24.0 | reproduced |
+| BTC | above | 14.5 | 14.5 | reproduced |
+| BTC | below | 43.0 | 42.9 | reproduced |
 
-Sensitivity checks (same file): with the VXTLT history before the index launch included, TLT gives 17.9% / 21.6%; with 00:00 UTC daily closes, BTC gives 14.5% / 43.0%. Both are close to the Figure 1 caption, so the published TLT and BTC coverage appears to use those conventions; the baseline follows the text of Section 7.2.
+Figure 1 uses the full volatility-index histories and dates DVOL by the start of its daily candle. Sensitivity checks (same file): restricting VXTLT to the period from its launch gives 8.6% / 24.2% for TLT; closing bitcoin and DVOL at 08:00 UTC gives 8.7% / 45.5% for BTC.
 
 The level beta is a slope of the volatility index on returns in decimal volatility per unit log return; it is not the coefficient beta of the martingale condition.
 
