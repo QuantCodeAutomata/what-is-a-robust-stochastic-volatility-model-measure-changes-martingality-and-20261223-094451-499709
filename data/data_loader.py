@@ -400,7 +400,12 @@ def btc_option_snapshot(date: str) -> pd.DataFrame:
     path = _cache_path("tardis", date, ".csv")
     if not path.exists():
         cutoff = int(pd.Timestamp(f"{date} 08:00", tz="UTC").timestamp() * 1_000_000)
-        response = requests.get(TARDIS_URL.format(y=day.year, m=f"{day.month:02d}"), stream=True, timeout=120)
+        url = TARDIS_URL.format(y=day.year, m=f"{day.month:02d}")
+        for attempt in range(5):
+            response = requests.get(url, stream=True, timeout=120)
+            if response.status_code != 429 or attempt == 4:
+                break
+            time.sleep(float(response.headers.get("Retry-After") or 30 * 2**attempt))
         if response.status_code != 200:
             raise DataError(f"Tardis {date}: HTTP {response.status_code}")
         decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
