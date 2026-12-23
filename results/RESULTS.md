@@ -108,7 +108,8 @@ Estimates that are not reproduced within 10%:
 | SPX 0.1% quantile under Heston | 1.1% | 1.05% | reproduced |
 | SPX dates with beta < 0 and C_Q = 0 (quadratic LogSV) | 9 of 9 | 9 and 9 of 9 | reproduced |
 | 3/2 shape floor binds on SPX dates | 9 of 9 | 9 of 9 | reproduced |
-| SPX inverse-Gamma shape of the index map | 2.4 to 2.5 | 2.07 to 2.21 | partially reproduced |
+| SPX inverse-Gamma shape of the index map | 2.4 to 2.5 | 2.07 to 2.21 | not reproduced |
+| SPX return-volatility correlation between -0.86 and -0.83 | all specifications | -0.859 to -0.830 | reproduced |
 | GARCH moment bound binds | 19 of 38 fits | 19 of 34 fits | partially reproduced |
 | index-map coefficient at the lower end | 163 of 266 fits | 154 of 238 fits | reproduced |
 
@@ -209,6 +210,43 @@ The level beta is a slope of the volatility index on returns in decimal volatili
 
 Counts over surfaces are out of 34 here and 38 in the paper; verdicts on counts compare shares of the panel.
 
+First places and binding limits:
+
+| specification | count | this replication (of 34) | paper (of 38) | verdict |
+|---|---|---|---|---|
+| heston | first of seven | 0 | 0 | reproduced |
+| heston | Feller | 33 | 36 | reproduced |
+| signed_gaussian | first of seven | 16 | 16 | partially reproduced |
+| signed_gaussian | level floor | 18 | 21 | reproduced |
+| exp_ou | first of seven | 2 | 2 | partially reproduced |
+| exp_ou | zero leverage | 11 | 14 | partially reproduced |
+| exp_ou | level floor | 1 | 3 | not reproduced |
+| linear_logsv | first of seven | 0 | 0 | reproduced |
+| linear_logsv | moment | 33 | 36 | reproduced |
+| linear_logsv | zero leverage | 11 | 13 | reproduced |
+| quad_logsv | first of seven | 14 | 15 | reproduced |
+| garch | first of seven | 1 | 1 | partially reproduced |
+| garch | moment | 33 | 36 | reproduced |
+| garch | zero leverage | 11 | 14 | partially reproduced |
+| three_halves | first of seven | 1 | 4 | not reproduced |
+| three_halves | shape floor | 28 | 32 | reproduced |
+| three_halves | correlation floor | 9 | 4 | not reproduced |
+| heston_no_feller | first places | 8 | 11 | partially reproduced |
+| heston_no_feller | vol-of-vol cap | 2 | 3 | partially reproduced |
+| heston_no_feller | level floor | 1 | 1 | partially reproduced |
+
+Lowest RMSE on each example surface, and relative RMSE (all 28 values are in `exp6_table6_examples.csv`):
+
+| surface | lowest here | lowest in paper | verdict |
+|---|---|---|---|
+| SPX | quad_logsv | quad_logsv | reproduced |
+| GLD | quad_logsv | three_halves | not reproduced |
+| TLT | three_halves | three_halves | reproduced |
+| BTC | signed_gaussian | signed_gaussian | reproduced |
+
+Relative RMSE verdicts: 17 reproduced, 11 partially reproduced.
+
+
 ### Other statements of Section 7.4
 
 | quantity | this replication | paper | verdict |
@@ -255,7 +293,35 @@ Counts over surfaces are out of 34 here and 38 in the paper; verdicts on counts 
 
 Table 8 verdicts: 19 reproduced, 8 partially reproduced, 1 not reproduced. The not-reproduced entries are: BTC eps.
 
-Table 9 medians are in `exp6_table9_medians.csv`.
+### Table 9: median fitted parameters by asset
+
+Verdicts over the seven specifications; all values are in `exp6_table9_medians.csv`. A correlation the paper rounds to two decimals near zero is reproduced when it agrees within that rounding.
+
+| asset | median | reproduced | partially | not reproduced |
+|---|---|---|---|---|
+| SPX | sigma0 (%) | 7 | 0 | 0 |
+| SPX | sigma inf (%) | 7 | 0 | 0 |
+| SPX | rho | 7 | 0 | 0 |
+| SPX | volvol | 6 | 1 | 0 |
+| GLD | sigma0 (%) | 7 | 0 | 0 |
+| GLD | sigma inf (%) | 7 | 0 | 0 |
+| GLD | rho | 4 | 3 | 0 |
+| GLD | volvol | 7 | 0 | 0 |
+| TLT | sigma0 (%) | 7 | 0 | 0 |
+| TLT | sigma inf (%) | 7 | 0 | 0 |
+| TLT | rho | 0 | 7 | 0 |
+| TLT | volvol | 7 | 0 | 0 |
+| BTC | sigma0 (%) | 7 | 0 | 0 |
+| BTC | sigma inf (%) | 7 | 0 | 0 |
+| BTC | rho | 0 | 0 | 7 |
+| BTC | volvol | 3 | 4 | 0 |
+
+| statement of the paper | this replication | verdict |
+|---|---|---|
+| median SPX correlation between -0.98 and -0.63 | -0.98 to -0.67 | reproduced |
+| median GLD correlation within 0.1 of zero | largest magnitude 0.04 | reproduced |
+| median TLT correlation within 0.1 of zero | largest magnitude 0.11 | not reproduced |
+| median BTC correlation within 0.1 of zero | largest magnitude 0.33 | not reproduced |
 
 ## Conditional Monte Carlo validation (Section 7.5, Appendix E, Table 10)
 
@@ -265,12 +331,12 @@ Price RMSE and root-mean-square standard error in basis points of the forward; i
 
 | specification | price RMSE (paper) | verdict | RMS s.e. (paper) | verdict | > 3 s.e. (paper) | verdict | IV gap | verdict |
 |---|---|---|---|---|---|---|---|---|
-| heston | 0.840 (0.619) | partially reproduced | 0.795 (0.915) | partially reproduced | 21 (0) | not reproduced | 0.069 | reproduced |
-| signed_gaussian | 0.666 (0.621) | reproduced | 0.906 (1.128) | partially reproduced | 0 (0) | reproduced | 0.057 | partially reproduced |
-| exp_ou | 0.728 (0.639) | partially reproduced | 0.832 (1.031) | partially reproduced | 34 (0) | not reproduced | 0.067 | reproduced |
-| linear_logsv | 0.680 (0.687) | reproduced | 0.865 (0.960) | reproduced | 18 (0) | not reproduced | 0.054 | partially reproduced |
-| quad_logsv | 0.632 (0.671) | reproduced | 0.790 (0.982) | partially reproduced | 0 (0) | reproduced | 0.059 | partially reproduced |
-| garch | 1.310 (0.789) | not reproduced | 0.940 (1.087) | partially reproduced | 15 (56) | not reproduced | 0.104 | partially reproduced |
+| heston | 0.840 (0.619) | partially reproduced | 0.795 (0.915) | partially reproduced | 21 (0) | not reproduced | 0.069 | not reproduced |
+| signed_gaussian | 0.666 (0.621) | reproduced | 0.906 (1.128) | partially reproduced | 0 (0) | reproduced | 0.057 | not reproduced |
+| exp_ou | 0.728 (0.639) | partially reproduced | 0.832 (1.031) | partially reproduced | 34 (0) | not reproduced | 0.067 | not reproduced |
+| linear_logsv | 0.680 (0.687) | reproduced | 0.865 (0.960) | reproduced | 18 (0) | not reproduced | 0.054 | not reproduced |
+| quad_logsv | 0.632 (0.671) | reproduced | 0.790 (0.982) | partially reproduced | 0 (0) | reproduced | 0.059 | not reproduced |
+| garch | 1.310 (0.789) | not reproduced | 0.940 (1.087) | partially reproduced | 15 (56) | not reproduced | 0.104 | not reproduced |
 | three_halves | 1.240 (0.762) | not reproduced | 0.989 (1.033) | reproduced | 32 (38) | partially reproduced | 0.138 | not reproduced |
 
 | statement of the paper | paper | this replication | verdict |
@@ -330,7 +396,11 @@ Gaps to the published results
 - The 3/2 pricing gap at the shape floor is larger than published. The cause was not identified.
 - TLT has fewer month-ends with both signs positive than published (18 against 26), and BTC has fewer month-ends with a level beta and four eligible skews (20 against 26). The cause was not identified.
 - The largest cost of the Feller condition (0.59 against 1.22 points), the largest quadratic LogSV gap outside BTC (0.127 against 0.061) and the BTC value of eps in Table 8 differ materially. The cause was not identified.
-- Conditional Monte Carlo differences above three standard errors are more numerous than published for several specifications; refinement of the time step removes most of them (see above).
+- The median fitted BTC correlations are -0.15 to -0.33, against within 0.1 of zero in the paper. This replication has 6 BTC surfaces against 10, and the four missing ones are dated October 2023 to April 2024; whether they account for the difference was not tested.
+- Implied-volatility gaps between the two pricing methods fall outside the published range of 0.070-0.088 points for most specifications: below it for five, above it for GARCH and 3/2. The cause was not identified.
+- The 3/2 model is first on fewer surfaces than published (1 against 4) and has more fits at the correlation floor (9 against 4); on the GLD example quadratic LogSV rather than 3/2 has the lowest RMSE. The cause was not identified.
+- Conditional Monte Carlo differences above three standard errors are more numerous than published for several specifications, and the price RMSE of GARCH (1.31 against 0.79 basis points) and 3/2 (1.24 against 0.76) differs materially; refinement of the time step removes most of the excess differences (see above).
+- The median fitted TLT correlation of GARCH is -0.11, just outside the published 0.1 bound, and one exponential OU fit ends at the level floor against three published. The cause was not identified.
 
 ## Not reproduced
 
