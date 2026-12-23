@@ -98,15 +98,16 @@ def delta_quotes(strikes: np.ndarray, values: np.ndarray, forward: float, ttm: f
     return frame.dropna(subset=["iv"])
 
 
-def nearest_delta(quotes: pd.DataFrame) -> tuple[float, float] | None:
+def nearest_delta(quotes: pd.DataFrame, tolerance: float = config.SKEW_DELTA_TOL
+                  ) -> tuple[float, float] | None:
     """(implied volatility, delta) of the quote closest to ``SKEW_DELTA``.
 
-    None when no quote lies within ``SKEW_DELTA_TOL`` of the target.
+    None when no quote lies within ``tolerance`` of the target.
     """
     if quotes.empty:
         return None
     distance = (quotes["delta"] - config.SKEW_DELTA).abs()
-    if distance.min() > config.SKEW_DELTA_TOL:
+    if distance.min() > tolerance:
         return None
     row = quotes.loc[distance.idxmin()]
     return float(row["iv"]), float(row["delta"])

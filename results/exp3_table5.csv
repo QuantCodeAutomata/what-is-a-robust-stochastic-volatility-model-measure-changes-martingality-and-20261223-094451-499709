@@ -1,0 +1,8 @@
+specification,reference,fits,quotes,largest_gap_1e-4_vol_points,paper_largest_gap_1e-4_vol_points,median_of_fit_maxima,fits_at_shape_floor,median_at_shape_floor,largest_off_shape_floor,within_tolerance
+heston,closed_form,34,2367,1.00897e-06,0.01,2.77306e-07,0,,1.00897e-06,True
+signed_gaussian,closed_form,34,2367,0.0331512,0.24,4.60504e-06,0,,0.0331512,True
+exp_ou,finite_difference,34,2367,0.166359,0.29,0.000144457,0,,0.166359,True
+linear_logsv,finite_difference,34,2367,0.0107296,0.01,4.28307e-05,0,,0.0107296,True
+quad_logsv,finite_difference,34,2367,0.00229279,0.1,4.56666e-05,0,,0.00229279,True
+garch,finite_difference,34,2367,0.0116092,0.01,0.00117203,0,,0.0116092,True
+three_halves,closed_form,34,2367,94.7923,10.87,28.9123,28,38.7318,1.24596,False

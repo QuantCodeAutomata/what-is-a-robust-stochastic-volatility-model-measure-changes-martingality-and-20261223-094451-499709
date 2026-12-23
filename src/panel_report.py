@@ -218,14 +218,18 @@ def table9(study: Study) -> pd.DataFrame:
 
 
 def positive_skew(quotes: pd.DataFrame) -> bool:
-    """Whether the 25-delta call volatility exceeds the put volatility at every expiry."""
+    """Whether the 25-delta call volatility exceeds the put volatility at every expiry.
+
+    The call and put closest to 0.25 in absolute forward delta are taken among the screened quotes
+    (Section 7.2), whose strikes need not reach that delta at high volatility.
+    """
     signs = []
     for _, rows in quotes.groupby("expiry"):
         is_call = rows["is_call"].to_numpy(bool)
         delta = black.forward_delta(rows["k"].to_numpy(float), rows["ttm"].to_numpy(float),
                                     rows["iv_mid"].to_numpy(float), is_call)
         side = pd.DataFrame({"iv": rows["iv_mid"].to_numpy(float), "delta": np.abs(delta), "is_call": is_call})
-        call, put = (dependence.nearest_delta(side[side["is_call"] == flag]) for flag in (True, False))
+        call, put = (dependence.nearest_delta(side[side["is_call"] == flag], np.inf) for flag in (True, False))
         signs.append(None if call is None or put is None else call[0] - put[0])
     return dependence.skew_sign(signs) is True
 

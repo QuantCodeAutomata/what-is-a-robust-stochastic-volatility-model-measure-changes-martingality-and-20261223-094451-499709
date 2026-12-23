@@ -1,11 +1,15 @@
 """Experiment 3: validation of the spectral method against independent references (Table 5,
 Appendix C.6) and diagnostics of the transform for processes without the martingale property.
 
+Table 5 reprices the calibrations of experiment 6, so run that experiment first. The largest
+gaps are also reported on a fixed grid of parameter sets and contracts.
+
 Run as ``OMP_NUM_THREADS=1 python -m exp.exp3``.
 """
 
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import matplotlib
@@ -16,7 +20,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from src import black, config, references, spectral
+from threadpoolctl import threadpool_limits
+
+from src import black, config, panel, pipeline, references, spectral
 from src.specs import SVParams
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -155,6 +161,58 @@ def run_diagnostics() -> pd.DataFrame:
     return table
 
 
+def calibrated_surfaces() -> list[tuple[str, str]]:
+    """Surfaces for which every specification has a cached calibration."""
+    return [s for s in panel.all_surfaces()
+            if all(pipeline.fit_path(*s, m, "base").exists() for m in config.PANEL_MODELS)]
+
+
+def calibration_gap(asset: str, date: str, model: str) -> dict[str, object]:
+    """Gap between the reported implied volatilities of one calibration and the reference."""
+    with threadpool_limits(1):
+        fit = pipeline.load_fits([(asset, date)])[(asset, date, model)]
+        quotes = panel.load_surface(asset, date)
+        ttm, k = quotes["ttm"].to_numpy(float), quotes["k"].to_numpy(float)
+        is_call = quotes["is_call"].to_numpy(bool)
+        p = SVParams(**fit["params"])
+        reference = black.implied_vol(references.reference_prices(p, ttm, k, is_call), k, ttm, is_call)
+    gap = GAP_UNITS * np.abs(np.asarray(fit["iv"]) - reference)
+    if not np.isfinite(gap).all():
+        raise FloatingPointError(f"undefined implied volatility for {asset} {date} {model}")
+    return {"model": model, "asset": asset, "reference": references.reference_kind(p),
+            "quotes": len(gap), "max_gap": float(gap.max()),
+            "at_shape_floor": "shape" in fit["binding"].values()}
+
+
+def table5(rows: list[dict[str, object]]) -> pd.DataFrame:
+    """Largest gap per specification over all quotes of all calibrations (Table 5)."""
+    fits = pd.DataFrame(rows)
+    out = []
+    for model in config.PANEL_MODELS:
+        own = fits[fits["model"] == model]
+        floor = own[own["at_shape_floor"]]
+        out.append({"specification": model, "reference": own["reference"].iloc[0], "fits": len(own),
+                    "quotes": int(own["quotes"].sum()),
+                    "largest_gap_1e-4_vol_points": own["max_gap"].max(),
+                    "paper_largest_gap_1e-4_vol_points": config.TABLE5_GAPS[model],
+                    "median_of_fit_maxima": own["max_gap"].median(),
+                    "fits_at_shape_floor": len(floor),
+                    "median_at_shape_floor": floor["max_gap"].median(),
+                    "largest_off_shape_floor": own.loc[~own["at_shape_floor"], "max_gap"].max(),
+                    "within_tolerance": bool(own["max_gap"].max() <= config.VALID_TOLERANCE)})
+    return pd.DataFrame(out)
+
+
+def run_table5() -> pd.DataFrame:
+    """Reprice every cached calibration with its independent reference."""
+    jobs = [(a, d, m) for a, d in calibrated_surfaces() for m in config.PANEL_MODELS]
+    if not jobs:
+        raise FileNotFoundError("no cached calibrations; run python -m exp.exp6 first")
+    with ProcessPoolExecutor(config.WORKERS) as pool:
+        rows = list(pool.map(calibration_gap, *zip(*jobs)))
+    return table5(rows)
+
+
 def plot_gaps(table: pd.DataFrame, path: Path) -> None:
     """Largest gap of each specification and parameter set against Table 5 and the tolerance."""
     positions = np.arange(len(table))
@@ -179,6 +237,9 @@ def main() -> None:
     diagnostics = run_diagnostics()
     diagnostics.to_csv(RESULTS / "exp3_diagnostics.csv", index=False, float_format="%.8g")
     print(diagnostics.drop(columns="parameters").to_string(index=False), flush=True)
+    calibrated = run_table5()
+    calibrated.to_csv(RESULTS / "exp3_table5.csv", index=False, float_format="%.6g")
+    print(calibrated.to_string(index=False), flush=True)
     validation = run_validation()
     validation.to_csv(RESULTS / "exp3_validation.csv", index=False, float_format="%.6g")
     plot_gaps(validation, RESULTS / "exp3_gaps.png")

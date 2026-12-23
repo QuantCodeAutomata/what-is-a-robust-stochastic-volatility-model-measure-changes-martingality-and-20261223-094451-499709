@@ -22,11 +22,11 @@ quad_gaps_above_0.1_on_btc,5.0000,7.0000
 quad_gap_max_outside_btc,0.1271,0.0610
 signed_gaussian_negative_prob_min_pct,23.3392,28.0000
 signed_gaussian_negative_prob_max_pct,49.4193,49.0000
-positive_skew_surfaces,5.0000,11.0000
-positive_skew_mean_rmse_exp_ou,0.9331,1.3400
-positive_skew_mean_rmse_linear_logsv,1.0917,1.4600
-positive_skew_mean_rmse_garch,1.1529,1.5300
-positive_skew_mean_rmse_best_of_other_four,0.4173,0.6300
+positive_skew_surfaces,9.0000,11.0000
+positive_skew_mean_rmse_exp_ou,1.1649,1.3400
+positive_skew_mean_rmse_linear_logsv,1.2733,1.4600
+positive_skew_mean_rmse_garch,1.3264,1.5300
+positive_skew_mean_rmse_best_of_other_four,0.5088,0.6300
 free_speeds_mean_rmse,0.3373,0.4260
 free_speeds_interior_fits,2.0000,2.0000
 free_speeds_kappa2_at_floor,21.0000,24.0000
